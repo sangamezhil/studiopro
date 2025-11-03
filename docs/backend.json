@@ -1,0 +1,430 @@
+{
+  "entities": {
+    "Customer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Customer",
+      "type": "object",
+      "description": "Represents a customer in the FinTrack Pro application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Customer entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The customer's full name."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "description": "The customer's date of birth.",
+          "format": "date-time"
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "The customer's primary mobile number."
+        },
+        "secondaryMobileNumber": {
+          "type": "string",
+          "description": "The customer's secondary mobile number (optional)."
+        },
+        "aadhaarId": {
+          "type": "string",
+          "description": "The customer's Aadhaar ID."
+        },
+        "panId": {
+          "type": "string",
+          "description": "The customer's PAN ID (optional)."
+        },
+        "rationId": {
+          "type": "string",
+          "description": "The customer's Ration card ID (optional)."
+        },
+        "voterId": {
+          "type": "string",
+          "description": "The customer's Voter ID (optional)."
+        },
+        "bankId": {
+          "type": "string",
+          "description": "The customer's Bank account ID (optional)."
+        },
+        "gasId": {
+          "type": "string",
+          "description": "The customer's Gas connection ID (optional)."
+        },
+        "address": {
+          "type": "string",
+          "description": "The customer's address."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dateOfBirth",
+        "mobileNumber",
+        "aadhaarId",
+        "address"
+      ]
+    },
+    "Loan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Loan",
+      "type": "object",
+      "description": "Represents a loan application in the FinTrack Pro application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Loan entity."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to Customer. (Relationship: Customer 1:N Loan)"
+        },
+        "loanType": {
+          "type": "string",
+          "description": "The type of loan (e.g., individual, group)."
+        },
+        "loanAmount": {
+          "type": "number",
+          "description": "The total amount of the loan."
+        },
+        "repaymentTerms": {
+          "type": "string",
+          "description": "The repayment terms of the loan."
+        },
+        "interestRate": {
+          "type": "number",
+          "description": "The interest rate for the loan."
+        },
+        "documentationCharges": {
+          "type": "number",
+          "description": "The documentation charges for the loan."
+        },
+        "insuranceCharges": {
+          "type": "number",
+          "description": "The insurance charges for the loan."
+        },
+        "disbursalAmount": {
+          "type": "number",
+          "description": "The amount disbursed after deducting charges."
+        },
+        "disbursalDate": {
+          "type": "string",
+          "description": "The date the loan was disbursed.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the loan (e.g., active, overdue, closed)."
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "loanType",
+        "loanAmount",
+        "repaymentTerms",
+        "interestRate",
+        "disbursalAmount",
+        "disbursalDate",
+        "status"
+      ]
+    },
+    "GroupLoan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GroupLoan",
+      "type": "object",
+      "description": "Represents a group loan and its members in the FinTrack Pro application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GroupLoan entity."
+        },
+        "loanId": {
+          "type": "string",
+          "description": "Reference to Loan. (Relationship: Loan 1:1 GroupLoan)"
+        },
+        "groupName": {
+          "type": "string",
+          "description": "The name of the group."
+        },
+        "leaderId": {
+          "type": "string",
+          "description": "Reference to Customer (the leader of the group)."
+        },
+        "memberIds": {
+          "type": "array",
+          "description": "References to Customers. (Relationship: GroupLoan 1:N Customer)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "loanId",
+        "groupName",
+        "leaderId",
+        "memberIds"
+      ]
+    },
+    "CollectionEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CollectionEntry",
+      "type": "object",
+      "description": "Represents a collection entry for a loan in the FinTrack Pro application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CollectionEntry entity."
+        },
+        "loanId": {
+          "type": "string",
+          "description": "Reference to Loan. (Relationship: Loan 1:N CollectionEntry)"
+        },
+        "collectionDate": {
+          "type": "string",
+          "description": "The date the collection was made.",
+          "format": "date-time"
+        },
+        "amountCollected": {
+          "type": "number",
+          "description": "The amount collected."
+        },
+        "nextDueDate": {
+          "type": "string",
+          "description": "The next due date for the loan.",
+          "format": "date-time"
+        },
+        "overdueAmount": {
+          "type": "number",
+          "description": "The overdue amount for the loan."
+        },
+        "missedDues": {
+          "type": "number",
+          "description": "The number of missed dues for the loan."
+        }
+      },
+      "required": [
+        "id",
+        "loanId",
+        "collectionDate",
+        "amountCollected",
+        "nextDueDate",
+        "overdueAmount",
+        "missedDues"
+      ]
+    },
+    "Investment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Investment",
+      "type": "object",
+      "description": "Represents an investment record.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Investment entity."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the investment."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the investment."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the investment.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "amount",
+        "description",
+        "date"
+      ]
+    },
+    "Expense": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Expense",
+      "type": "object",
+      "description": "Represents an expense record.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Expense entity."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the expense."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the expense."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the expense.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "amount",
+        "description",
+        "date"
+      ]
+    },
+    "Settings": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Settings",
+      "type": "object",
+      "description": "Represents the application settings.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Settings entity."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "The name of the company."
+        },
+        "companyAddress": {
+          "type": "string",
+          "description": "The address of the company."
+        },
+        "companyLogo": {
+          "type": "string",
+          "description": "URL or path to the company logo.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "companyName",
+        "companyAddress"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/customers/{customerId}",
+        "definition": {
+          "entityName": "Customer",
+          "schema": {
+            "$ref": "#/backend/entities/Customer"
+          },
+          "description": "Stores customer data. Path-based ownership for user data.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/loans/{loanId}",
+        "definition": {
+          "entityName": "Loan",
+          "schema": {
+            "$ref": "#/backend/entities/Loan"
+          },
+          "description": "Stores loan data. Includes denormalized 'customerId' for authorization independence.",
+          "params": [
+            {
+              "name": "loanId",
+              "description": "The unique identifier for the loan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/groupLoans/{groupLoanId}",
+        "definition": {
+          "entityName": "GroupLoan",
+          "schema": {
+            "$ref": "#/backend/entities/GroupLoan"
+          },
+          "description": "Stores group loan data.",
+          "params": [
+            {
+              "name": "groupLoanId",
+              "description": "The unique identifier for the group loan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/collectionEntries/{collectionEntryId}",
+        "definition": {
+          "entityName": "CollectionEntry",
+          "schema": {
+            "$ref": "#/backend/entities/CollectionEntry"
+          },
+          "description": "Stores collection entry data.",
+          "params": [
+            {
+              "name": "collectionEntryId",
+              "description": "The unique identifier for the collection entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/investments/{investmentId}",
+        "definition": {
+          "entityName": "Investment",
+          "schema": {
+            "$ref": "#/backend/entities/Investment"
+          },
+          "description": "Stores investment data.",
+          "params": [
+            {
+              "name": "investmentId",
+              "description": "The unique identifier for the investment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/expenses/{expenseId}",
+        "definition": {
+          "entityName": "Expense",
+          "schema": {
+            "$ref": "#/backend/entities/Expense"
+          },
+          "description": "Stores expense data.",
+          "params": [
+            {
+              "name": "expenseId",
+              "description": "The unique identifier for the expense."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/settings/appSettings",
+        "definition": {
+          "entityName": "Settings",
+          "schema": {
+            "$ref": "#/backend/entities/Settings"
+          },
+          "description": "Stores application settings. Singleton document.",
+          "params": []
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to manage customer, loan, group loan, collection entry, investment expense, and settings data for the FinTrack Pro application. User data (customers) is stored under `/customers/{customerId}` to leverage path-based ownership for security. Loan data is stored under `/loans/{loanId}`, with the `customerId` denormalized within each loan document to allow listing loans without requiring a `get()` operation. Group loan information is stored under `/groupLoans/{groupLoanId}`. Collection entries related to loans are stored under `/collectionEntries/{collectionEntryId}`. Investments and expenses are now in separate collections for clarity. Application-wide settings are stored in a singleton document at `/settings/appSettings` to store and reflect company name, address, and logo throughout the app. This design ensures authorization independence by denormalizing necessary data, supports secure listing of entities (QAPs), and follows the principles of structural segregation for simplified security rules."
+  }
+}
+
+    
